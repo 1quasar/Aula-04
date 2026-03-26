@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO Heróis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-secondary p-4">
+    <div class="container">
+        <h1 class="text-center text-white mb-4">Catálogo de Heróis</h1>
+        
+    <div class="card p-4 mb-4 shadow">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" id="in-nome" class="form-control" placeholder="Nome do Herói">
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="in-poder" class="form-control" placeholder="Superpoder">
+            </div>
+            <div class="col-md-4">
+                <button onclick="cadastrarHeroi(this.nome)" class="btn btn-dark w-100">Cadastrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="vitrine" class="row"></div>
+
+    </div>
+    
+</body>
+</html>
+
+<script>
+    class Heroi{
+        constructor(nomeRecebido, poderRecebido){
+            this.nome = nomeRecebido;
+            this.poder = poderRecebido;
+            this.fotoURL = `https://api.dicebear.com/7.x/bottts/svg?seed=${nomeRecebido}`;
+        }
+ gerarCartaoHTML() {
+    return `
+        <div class"col-md-3 mb-3">
+            <div class="card bg-dark text-white text-center p-3 shadow">
+                <img src="${this.fotoURL}" height="120" alt="Avatar">
+                <h4 class="mt-2 text-warning">${this.nome}</h4>
+                <p class="mb-0">Poder: ${this.poder}</p>
+                    </div>
+                </div>
+    `;
+ }
+}
+
+ function cadastrarHeroi(){
+    let nome = document.getElementById('in-nome').value;
+    let poder = document.getElementById('in-poder').value;
+
+    if(!nome || !poder == ""){
+        alert("Por favor, preencha os campos acima!");
+        return;
+    }
+
+    let novoPersonagem = new Heroi(nome, poder);
+    
+    let vitrine = document.getElementById('vitrine');
+    vitrine.innerHTML += novoPersonagem.gerarCartaoHTML();
+ }
+</script>
